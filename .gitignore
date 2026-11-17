@@ -7,6 +7,3 @@ CV.log
 .Rhistory
 .Rproj.user
 .quarto/
-# Leftovers from the old vitae::awesomecv build (now provided by _extensions/)
-/fonts
-/awesome-cv.cls
