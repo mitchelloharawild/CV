@@ -11,6 +11,8 @@ headcolor: "414141"
 date: today
 date-format: "MMMM, YYYY"
 show_footer: true
+# APA 7th edition (CV variant), sorted newest first: https://www.zotero.org/styles/apa-cv
+csl: apa-cv.csl
 format: awesomecv-pdf
 ---
 
