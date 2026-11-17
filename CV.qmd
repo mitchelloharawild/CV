@@ -1,28 +1,33 @@
 ---
 name: Mitchell O'Hara-Wild
-date: "`r format(Sys.time(), '%B, %Y')`"
-qualifications: BCom(Hons), BSc
 position: Data Scientist
-address: Melbourne, Australia
-email: mail@mitchelloharawild.com
-website: mitchelloharawild.com
-github: mitchelloharawild
-linkedin: mitchelloharawild
+social:
+  - address: Melbourne, Australia
+  - email: mail@mitchelloharawild.com
+  - website: mitchelloharawild.com
+  - github: mitchelloharawild
+  - linkedin: mitchelloharawild
 headcolor: "414141"
-output: 
-  vitae::awesomecv:
-    keep_tex: true
+date: today
+date-format: "MMMM, YYYY"
+show_footer: true
+format: awesomecv-pdf
 ---
 
 ```{r setup, include=FALSE}
 library(tidyverse)
-library(vitae)
 knitr::opts_chunk$set(echo = FALSE)
+# A line break inside an entry, passed straight through to LaTeX
+br <- " `\\newline`{=latex} "
 ```
 
 # Current work
 
 ```{r consulting}
+#| vitae:
+#|   style: detailed
+#|   collapse: why
+#|   fields: {what: role, when: dates, with: company, where: loc, why: details}
 tribble(
   ~ role, ~ company, ~ loc, ~ dates, ~ details,
   "PhD Candidate", "Monash University", "Clayton, Australia", "Feb. 2023 - Present", 
@@ -50,13 +55,18 @@ tribble(
          "Consulting project clients include: Doherty Institute, Huawei, Monash University, R Consortium, and the NSW Chief Scientist office."),
   "Teaching Associate", "Monash University", "Clayton, Australia", "Mar. 2016 - Present", "Sessional teaching of university students undertaking Bachelor's and Master's degrees.",
   # "Data mining intern", "iSelect", "Cheltenham, Australia", "Feb. 2015 - Mar. 2015", "Improved business reporting with interactive visualisations, and model-based anomaly detection.",
-) %>% 
-  detailed_entries(role, dates, company, loc, details)
+) %>%
+  mutate(details = map(details, unlist)) %>% 
+  unnest_longer(details)
 ```
 
 # Qualifications
 
 ```{r education}
+#| vitae:
+#|   style: detailed
+#|   collapse: why
+#|   fields: {what: degree, when: dates, with: uni, where: loc, why: details}
 tribble(
   ~ degree, ~ uni, ~ loc, ~ dates, ~ details,
   "BCom (Hons) in Econometrics", "Monash University", "Clayton, Australia", "Mar. 2017 - Nov. 2017", 
@@ -68,8 +78,9 @@ tribble(
          "Mentor for the Access Monash Ambassador Program (2015 and 2016)",
          "Participant of the Vice-Chancellor's Ancora Imparo Student Leadership Program (2014)",
          "Each of the three disciplines I majored in provided different perspectives for working with data.")
-) %>% 
-  detailed_entries(degree, dates, uni, loc, details)
+) %>%
+  mutate(details = map(details, unlist)) %>% 
+  unnest_longer(details)
 ```
 
 \newpage
@@ -93,7 +104,8 @@ Unrelated to my PhD, I have also been developing scalable teaching tools for sel
 My primary research output is the translation of academic research into open source software packages. The software primarily relates to time series forecasting, literate programming, and data visualisation. Some more notable software packages are listed below.
 \end{cvparagraph}
 
-```{r r-pkgs, include = TRUE}
+```{r r-pkgs}
+#| vitae: {style: brief}
 tribble(
   ~ pkg, ~ when, ~ role, ~ details,
   "ggtime", "2025", "Lead developer", "Extends ggplot2 with a grammer of temporal graphics.",
@@ -120,7 +132,7 @@ tribble(
   "ggquiver", "2017", "Lead developer", "Extends ggplot2 for displaying vector fields on plots.",
   "forecast", "2015", "Author", "Methods and tools analysing univariate time series data and producing model-based forecasts."
 ) %>% 
-  brief_entries(glue::glue("\\textbf{<pkg>}: <role> \\newline <details>", .open = "<", .close = ">"), paste0(when, "\\newline"), .protect = FALSE)
+  transmute(what = pkg, with = paste(role, br, details), when = paste0(when, br))
 ```
 
 <!-- ## Academic research -->
@@ -131,6 +143,7 @@ tribble(
 ## Presentations
 
 ```{r talks}
+#| vitae: {style: brief}
 tribble(
   ~ when, ~ title, ~ details, ~ where, ~ url,
   "2025", "Vectorised Statistics with Composite Data Types", "Mixed-type semantic vectors and statistics.", "ASC", "https://slides.mitchelloharawild.com/asc2025/",
@@ -156,14 +169,13 @@ tribble(
   "2018", "Forecasting multiple seasonality with state switching", "The FASSTER model with the fable framework.", "useR!", "https://slides.mitchelloharawild.com/user2018",
   "2017", "Models for forecasting multiple seasonality", "An introduction to the FASSTER model.", "MelbURN meetup", "https://slides.mitchelloharawild.com/melburn17/",
 ) %>% 
-  brief_entries(glue::glue("\\textbf{<title>}: <details> \\newline \\url{<url>}", .open = "<", .close = ">"), when, .protect = FALSE)
+  transmute(what = title, with = paste0(details, br, " <", url, ">"), when)
 ```
 
 ## Publications
 
-```{r}
-bibliography_entries("publications.bib")
-```
+::: {.entries style="bibliography" file="publications.bib"}
+:::
 
 \newpage
 
@@ -191,6 +203,7 @@ I have 10 years of teaching experience at Monash University, mostly teaching app
 \end{cvparagraph}
 
 ```{r tutoring}
+#| vitae: {style: brief}
 tribble(
   ~ title, ~ code, ~ campus, ~ semester, ~ purple,
   "Advanced R Programming", "ETC4500/ETC5450", "Clayton", "2024-2025", TRUE,
@@ -201,7 +214,7 @@ tribble(
   "Mathematics for Business", "ETF2700", "Caulfield", "2016", FALSE,
   "Business Forecasting", "ETF3231/ETF5231", "Caulfield", "2016-2018", TRUE,
 ) %>%
-  brief_entries(glue::glue("\\textbf{<code>}: <title> (Monash <campus>)", .open = "<", .close = ">"), semester, .protect = FALSE)
+  transmute(what = code, with = paste0(title, " (Monash ", campus, ")"), when = semester)
 ```
 
 <!-- ```{r tutoring} -->
@@ -239,6 +252,7 @@ In addition to on-campus teaching, I also teach data analysis workshops to peopl
 \end{cvparagraph}
 
 ```{r workshops}
+#| vitae: {style: brief}
 tribble(
   ~ role, ~ course, ~ organisation, ~ country, ~ dates, ~ details,
   # "Instructor", "Tidy time series analysis and forecasting", "WOMBAT", "Australia", "Sep. 2025", "Half-day workshop on time series forecasting with the fable package.",
@@ -249,7 +263,7 @@ tribble(
   "Instructor", "Tidy Time Series and Forecasting in R", "Dept. Edu", "Australia", "Oct. 2023", "Two day workshop on forecasting using tidy forecasting tools in R.",
   "Instructor", "AFRICAST: Tidy forecasting for social good", "F4SG", "Online", "Sept. 2024", "Five day workshop on forecasting for 181 students from 32 Sub-Saharan African countries.",
   "Instructor", "Tidy time series analysis and forecasting", "useR!", "Austria", "July  2024", "Quick-start workshop for tidy forecasting in R.",
-  "Instructor", "Tidy time series \\& forecasting in R", "UM6P", "Morocco", "June  2024", "Two day workshop on forecasting using tidy forecasting tools in R.",
+  "Instructor", "Tidy time series & forecasting in R", "UM6P", "Morocco", "June  2024", "Two day workshop on forecasting using tidy forecasting tools in R.",
   "Instructor", "Tidy time series analysis and forecasting", "R/Medicine", "Online", "Jun. 2024", "Quick-start workshop for tidy forecasting in R.",
   "Instructor", "Interactive web applications with Shiny for R", "SSA", "Online", "Dec. 2023", "3-hour online quick-start workshop for the basics of Shiny.",
   "Instructor", "AFRICAST: Tidy forecasting for social good", "F4SG", "Online", "Oct. 2023", "Five day workshop on forecasting for 62 students from 9 Sub-Saharan African countries.",
@@ -263,12 +277,13 @@ tribble(
   "Instructor", "The grammar of animation", "Monash University", "Australia", "Mar. 2019", "A short workshop for NUMBAT group on creating animated graphics in R with the gganimate package.",
   "Teaching assistant", "Master R Developer Workshop", "RStudio", "Australia", "Dec. 2016", "A two day workshop with Hadley Wicham on programming with R and developing R packages.",
 ) %>% 
-  brief_entries(glue::glue("\\textbf{<course>}: <role> (<organisation>, <country>) \\newline <details>", .open = "<", .close = ">"), paste0(dates, "\\newline"), .protect = FALSE)
+  transmute(what = course, with = paste0(role, " (", organisation, ", ", country, ")", br, details), when = paste0(dates, br))
 ```
 
 ## Supervision and mentoring
 
 ```{r supervision}
+#| vitae: {style: brief}
 
 tribble(
   ~ what, ~ when, ~ role, ~ details,
@@ -277,14 +292,17 @@ tribble(
   "Monash Business Analytics", "2022", "Co-supervisor", "Supervised research into hexagonal binning of spatial geometries (common in election visualisation).",
   "Access Monash", "2015-2016", "Mentor", "Mentored underprivileged high-school students to support their studies and pursuit of career goals."
 ) %>% 
-  brief_entries(glue::glue("\\textbf{<what>}: <role> \\newline <details>", .open = "<", .close = ">"), paste0(when, "\\newline"), .protect = FALSE)
+  transmute(what, with = paste(role, br, details), when = paste0(when, br))
 ```
 
 # Awards & achievements
 
 ## Awards
 
-```{r}
+```{r awards}
+#| vitae:
+#|   style: brief
+#|   fields: {what: award, where: from, when: year}
 tribble(
   ~ award, ~ from, ~ year,
   "Pitman Prize Honourable Mention", "SSA", "2025",
@@ -295,13 +313,15 @@ tribble(
   "Science Dean's List", "Monash", "2014-2016",
   "International Institute of Forecasters Award", "IIF", "2014",
   "Rotary Youth Leadership Award", "Rotary", "2013"
-) %>%
-  brief_entries(award, year, from)
+)
 ```
 
 ## Scholarships
 
-```{r}
+```{r scholarships}
+#| vitae:
+#|   style: brief
+#|   fields: {what: scholarship, where: from, when: year}
 tribble(
   ~ scholarship, ~ from, ~ year,
   "Monash Graduate Excellence Scholarship", "Monash", "2023-2026",
@@ -310,8 +330,7 @@ tribble(
   "Econometrics Honours Memorial Scholarship", "Monash", "2017",
   "Monash Community Leaders Scholarship", "Monash", "2015 & 2016",
   "Mitcham Rotary Scholarship", "Rotary", "2011 & 2012"
-) %>%
-  brief_entries(scholarship, year, from)
+)
 ```
 
 <!-- ## Competitions -->

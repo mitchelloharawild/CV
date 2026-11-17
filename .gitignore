@@ -2,7 +2,11 @@ CV.aux
 CV.bcf
 CV.out
 CV.run.xml
+CV.tex
+CV.log
 .Rhistory
 .Rproj.user
-fonts
-awesome-cv.cls
+.quarto/
+# Leftovers from the old vitae::awesomecv build (now provided by _extensions/)
+/fonts
+/awesome-cv.cls

@@ -3,6 +3,6 @@
 
 # Curriculum Vitae
 
-This repository contains the source files used to build my CV with my
-`vitae` package. You can learn more about the vitae package here:
-<https://github.com/ropenscilabs/vitae>
+This repository contains the source files used to build my CV with the [Awesome CV](https://github.com/quarto-vitae/awesome-cv) template for [Quarto vitae](https://quarto-vitae.github.io/).
+
+Render it with `quarto render CV.qmd`.
