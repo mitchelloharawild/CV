@@ -7,3 +7,5 @@ CV.log
 .Rhistory
 .Rproj.user
 .quarto/
+# Copied in from _extensions/ on each render
+/awesome-cv.cls
